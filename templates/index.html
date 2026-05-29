@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TextClock — Steganography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-bracket">[</span>
+      TextClock
+      <span class="logo-bracket">]</span>
+    </div>
+    <p class="tagline">AES · LSB · Steganography</p>
+  </header>
+
+  <main>
+    <!-- TAB SWITCHER -->
+    <div class="tabs">
+      <button class="tab active" data-tab="encode">
+        <span class="tab-icon">🔒</span> Encode
+      </button>
+      <button class="tab" data-tab="decode">
+        <span class="tab-icon">🔓</span> Decode
+      </button>
+    </div>
+
+    <!-- ── ENCODE PANEL ── -->
+    <div class="panel active" id="encode-panel">
+      <div class="panel-inner">
+
+        <div class="upload-zone" id="encode-drop">
+          <input type="file" id="encode-image" accept="image/*" hidden>
+          <div class="upload-icon">⬡</div>
+          <p>Drop carrier image here</p>
+          <span>or <button class="link-btn" onclick="document.getElementById('encode-image').click()">browse file</button></span>
+          <div class="preview-wrap" id="encode-preview-wrap" style="display:none">
+            <img id="encode-preview" src="" alt="preview"/>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Secret Message</label>
+          <textarea id="encode-message" placeholder="Type the message to hide..." rows="4"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label>Password (AES Key)</label>
+          <div class="pw-wrap">
+            <input type="password" id="encode-password" placeholder="Enter a strong password"/>
+            <button class="eye-btn" data-target="encode-password">👁</button>
+          </div>
+        </div>
+
+        <button class="cta-btn" id="encode-btn">
+          <span>Encode &amp; Download</span>
+        </button>
+
+        <div class="status" id="encode-status"></div>
+      </div>
+    </div>
+
+    <!-- ── DECODE PANEL ── -->
+    <div class="panel" id="decode-panel">
+      <div class="panel-inner">
+
+        <div class="upload-zone" id="decode-drop">
+          <input type="file" id="decode-image" accept="image/*" hidden>
+          <div class="upload-icon">⬡</div>
+          <p>Drop stego image here</p>
+          <span>or <button class="link-btn" onclick="document.getElementById('decode-image').click()">browse file</button></span>
+          <div class="preview-wrap" id="decode-preview-wrap" style="display:none">
+            <img id="decode-preview" src="" alt="preview"/>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Password (AES Key)</label>
+          <div class="pw-wrap">
+            <input type="password" id="decode-password" placeholder="Enter the same password used to encode"/>
+            <button class="eye-btn" data-target="decode-password">👁</button>
+          </div>
+        </div>
+
+        <button class="cta-btn" id="decode-btn">
+          <span>Decode Message</span>
+        </button>
+
+        <div class="status" id="decode-status"></div>
+
+        <div class="result-box" id="result-box" style="display:none">
+          <label>Extracted Message</label>
+          <div class="result-text" id="result-text"></div>
+          <button class="copy-btn" id="copy-btn">Copy</button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Built by <strong>Shashank Patel</strong> · AES-256-CBC + LSB Steganography</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
